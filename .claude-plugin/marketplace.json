@@ -1,0 +1,13 @@
+{
+  "name": "pythonicator",
+  "owner": {
+    "name": "van-riper"
+  },
+  "plugins": [
+    {
+      "name": "pythonicator",
+      "source": "./",
+      "description": "Enforce the personal Python styleguide as the canonical source of truth for agentic Python work: a derived canon, quiet per-edit ruff fixes with a stop-time ruff and ty sweep, and a conformance reviewer agent."
+    }
+  ]
+}

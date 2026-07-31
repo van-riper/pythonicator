@@ -40,11 +40,11 @@ Required dependencies:
 - [Ruff](https://docs.astral.sh/ruff/) and [ty](https://docs.astral.sh/ty/),
   either natively or as a tool with [uv](https://docs.astral.sh/uv/)
 
-First make sure the `van-riper` marketplace is enabled, then install this plugin
-with this command in the Claude Code TUI:
+First make sure the `pythonicator` marketplace is enabled, then install this
+plugin with this command in the Claude Code TUI:
 
 ```text
-/plugin install pythonicator@van-riper
+/plugin install pythonicator@pythonicator
 ```
 
 ### Dependency note
