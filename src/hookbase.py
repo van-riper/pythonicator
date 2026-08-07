@@ -9,6 +9,7 @@ module, not a base class.
 from __future__ import annotations
 
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import cast
 
@@ -84,6 +85,27 @@ def git_root(cwd: Path) -> Path | None:
     """
     lines = git_lines(["rev-parse", "--show-toplevel"], cwd)
     return Path(lines[0]) if lines else None
+
+
+def is_temp_path(path: Path) -> bool:
+    """Return whether path lives under the platform temp directory.
+
+    Throwaway scripts written there (`/tmp` on Linux, or wherever
+    `$TMPDIR` points) are not part of any project and are not worth the
+    tokens to hold to house style.
+
+    Args:
+        path: The path to check.
+
+    Returns:
+        True when path resolves under the temp directory, else False.
+    """
+    temp_root = Path(tempfile.gettempdir()).resolve()
+    try:
+        path.resolve().relative_to(temp_root)
+    except ValueError:
+        return False
+    return True
 
 
 def session_dir(transcript_path: Path) -> Path:

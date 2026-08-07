@@ -16,6 +16,11 @@ judgment-layer check reads it instead of relying solely on git's working-tree
 diff, which a workflow that commits after every task (e.g.
 subagent-driven-development) would otherwise leave empty by the time Stop
 fires.
+
+A file under the temp directory (see hookbase.is_temp_path) is exempt from
+both: it is a throwaway script, not part of any project, so it gets neither
+the autofix nor the marker that would otherwise pull it into check_stop.py's
+judgment-layer demand.
 """
 
 from __future__ import annotations
@@ -35,17 +40,24 @@ TIMEOUT_SECONDS = 30
 def _edited_python_file(payload: object) -> Path | None:
     """Extract the edited path from the hook payload when it is Python.
 
+    A path under the temp directory is treated as if it were not Python
+    at all: it is a throwaway script, not part of any project, so it gets
+    neither the ruff autofix nor the session touched-marker.
+
     Args:
         payload: The decoded PostToolUse hook JSON.
 
     Returns:
-        The path when it names an existing `.py` file, else None.
+        The path when it names an existing, non-temp `.py` file, else
+        None.
     """
     raw = hookbase.field(hookbase.field(payload, "tool_input"), "file_path")
     if not isinstance(raw, str) or not raw:
         return None
     path = Path(raw)
     if path.suffix != ".py" or not path.exists():
+        return None
+    if hookbase.is_temp_path(path):
         return None
     return path
 

@@ -99,6 +99,29 @@ def test_mark_session_file_visible_from_subagent_path(tmp_path: Path) -> None:
     )
 
 
+def test_is_temp_path_true_under_temp_dir(tmp_path: Path) -> None:
+    """A path under the platform temp dir is reported as temp.
+
+    tmp_path itself is created under tempfile.gettempdir(), so no
+    patching is needed to exercise the real temp root.
+    """
+    target = tmp_path / "scratch.py"
+    target.write_text("value = 1\n", encoding="utf-8")
+    assert hookbase.is_temp_path(target)
+
+
+def test_is_temp_path_false_outside_temp_dir(tmp_path: Path) -> None:
+    """A path outside the platform temp dir is not reported as temp."""
+    target = tmp_path / "module.py"
+    target.write_text("value = 1\n", encoding="utf-8")
+    with mock.patch.object(
+        hookbase.tempfile,
+        "gettempdir",
+        return_value="/nonexistent-pythonicator-temp-root",
+    ):
+        assert not hookbase.is_temp_path(target)
+
+
 def test_session_marker_exists_false_when_absent(tmp_path: Path) -> None:
     """No marker means session_marker_exists reports False."""
     transcript = tmp_path / "abc123.jsonl"

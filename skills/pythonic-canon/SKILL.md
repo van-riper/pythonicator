@@ -1,6 +1,6 @@
 ---
 name: pythonic-canon
-description: "Use when writing or editing Python: new functions, classes, dataclasses, types, modules, or packages; refactoring or renaming; or changing type hints, signatures, or dependencies. Enforces the house conventions for naming, typing, structure, docstrings, and packaging. Not for Python tasks that change no code (env/install, requirements syntax, docs, format-only passes, porting to another language)."
+description: "Use when writing or editing Python: new functions, classes, dataclasses, types, modules, or packages; refactoring or renaming; or changing type hints, signatures, or dependencies. Enforces the house conventions for naming, typing, structure, docstrings, and packaging. Not for Python tasks that change no code (env/install, requirements syntax, docs, format-only passes, porting to another language), or throwaway scripts written under a temp directory (e.g. /tmp) outside any project."
 ---
 
 # Pythonic canon

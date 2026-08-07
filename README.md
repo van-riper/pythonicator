@@ -11,7 +11,9 @@ It bundles three coordinated parts:
   `audit-protocol.md`. Derived from the vault styleguide, not hand-written.
 - **`check_edit.py` hook:** a `PostToolUse` hook that quietly applies
   `ruff format` and `ruff check --fix` to every `.py` you edit and reports
-  nothing. Safe autofixes, every edit, for free, with no interruption.
+  nothing. Safe autofixes, every edit, for free, with no interruption. Skips
+  files under the temp directory (e.g. `/tmp`): throwaway scripts outside any
+  project are exempt from the canon entirely, autofix and judgment layer alike.
 - **`check_stop.py` hook:** a `Stop` hook that, when the agent tries to finish,
   sweeps the files git reports as changed this session with `ruff check` and
   `ty check` and blocks until they are clean. The sweep runs before any
